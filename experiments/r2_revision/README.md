@@ -50,3 +50,7 @@ That is no detected difference, not proof of equivalence.
 ## Human reading of answers
 `HUMAN_ASSESSMENT_PROTOCOL.md` (repository root) describes the blinded reading by two raters. `src/analysis/human_reading/` has the sampling script and the page template.
 The key that links texts to methods, the ratings and the analysis are added after both raters have finished.
+
+## Added for the second review round
+- `profile/`: speed and memory of the model on the Pi 5 (`pi_profile.py`, its printed output).
+- `results/metrics_table.{txt,tex}`: tokens, time, tokens per second, energy per token and energy-delay product for all runs (`src/analysis/metrics_table.py`).

@@ -1,0 +1,9 @@
+Raspberry Pi 5 (8 GB), llama-server (llama.cpp commit 89e0aa6f), 4 threads, context 2048, greedy, 128 generated tokens, 8 repeats per prompt length.
+Command: python3 pi_profile.py   (server started with: llama-server -m models/llama-3.2-1b-instruct-q4_k_m.gguf -t 4 -c 2048 --port 8089)
+short: prompt 22 tokens | time to first token 293.64 +/- 0.66 ms | prompt speed 74.92 +/- 0.17 tok/s | time per output token 67.86 +/- 0.03 ms | output speed 14.74 +/- 0.01 tok/s
+long: prompt 88 tokens | time to first token 1046.03 +/- 2.50 ms | prompt speed 84.13 +/- 0.20 tok/s | time per output token 70.22 +/- 0.86 ms | output speed 14.24 +/- 0.18 tok/s
+CPU use of the server: 328% of one core (400% = all four cores)
+memory of the server: peak 1689 MiB, now 1689 MiB
+last temperature: temp=68.1'C
+Estimate (not a measurement): each generated token reads about the whole weight file, 807,694,464 bytes, so 14.74 tokens/s is about 11.9 GB/s of weight traffic,
+about 70% of the nominal peak of about 17 GB/s of the board's LPDDR4X-4267 memory. Hardware counters for memory traffic were not available.

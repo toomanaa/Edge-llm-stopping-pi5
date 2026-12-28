@@ -1,0 +1,10 @@
+                               tokens/q    s/q  tok/s  J/token    J/q  EDP J*s
+No stopping                         249   19.7   12.7    0.552  137.6     2712
+Learned stopper, 98% level          157   12.8   12.3    0.569   89.6     1150
+Token limit, 98% level              211   16.6   12.7    0.549  115.7     1921
+Learned stopper, 96% level          136   11.2   12.2    0.579   78.9      880
+Token limit, 96% level              192   15.2   12.6    0.556  107.0     1626
+Learned stopper, 94% level          127   10.4   12.2    0.577   73.3      764
+Token limit, 94% level              170   13.5   12.6    0.556   94.5     1273
+Learned stopper, 92% level          127   10.4   12.2    0.581   73.8      767
+Token limit, 92% level              146   11.6   12.6    0.562   82.3      956
