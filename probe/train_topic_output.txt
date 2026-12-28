@@ -1,0 +1,28 @@
+training pool: 180 answers, 71 topics, 2430 boundaries (19.8% unsafe)
+out-of-fold AP on the pool (answers with >= 2 sentence ends): probe 0.954, entropy 0.820  (2407 boundaries)
+
+out-of-fold replay on the pool (retention %, tokens % of no stopping):
+  probe: 0.5: 71.1/27.0  0.6: 73.9/29.3  0.7: 76.1/31.8  0.8: 80.0/34.5  0.9: 84.4/39.3  0.95: 87.2/44.4  0.97: 87.8/47.6  0.98: 90.6/50.0  0.99: 94.4/56.1  0.995: 96.7/62.0  0.998: 97.2/70.8  0.999: 98.3/77.0  0.9995: 98.3/83.0
+  token limit: 40: 46.7/14.2  60: 53.9/17.3  80: 65.0/21.1  100: 75.0/25.7  125: 80.6/30.1  150: 83.9/35.2  175: 86.1/40.2  200: 88.3/45.4  225: 90.6/50.5  250: 93.3/55.0  300: 95.6/65.5  350: 97.2/73.8  400: 99.4/81.6  500: 100.0/92.6  600: 100.0/98.1  800: 100.0/100.0
+
+chosen on the pool (retention target -> threshold, token limit):
+  98%: threshold 0.999, token limit 400
+  96%: threshold 0.995, token limit 350
+  94%: threshold 0.99, token limit 300
+  92%: threshold 0.99, token limit 250
+
+wrote /home/claude/work/out/probe_weights_topic.npz
+
+HELD-OUT: 338 answers (184 explanation); no-stopping accuracy 76.3%
+boundary-level AP on held-out boundaries (1794, answers with >= 2 sentence ends): probe 0.923, entropy 0.755
+seed sensitivity of the final probe (information only): seed 0: 0.923, seed 1: 0.922, seed 2: 0.924, seed 3: 0.918, seed 4: 0.919
+
+ target policy              acc %  tokens %  retention %  explain acc  explain tok %  factual acc
+     98 probe 0.999          73.4      63.1         96.1         56.5           62.4         93.5   vs token-limit curve at equal tokens: +0.3 pp (95% CI -4.6..+4.8)
+     98 limit 400            75.4      84.3         98.8         60.3           83.9         93.5
+     96 probe 0.995          70.4      53.9         92.2         51.1           53.0         93.5   vs token-limit curve at equal tokens: -0.8 pp (95% CI -5.5..+4.2)
+     96 limit 350            74.9      77.0         98.1         59.2           76.5         93.5
+     94 probe 0.99           69.5      49.6         91.1         49.5           48.6         93.5   vs token-limit curve at equal tokens: -0.1 pp (95% CI -5.1..+4.6)
+     94 limit 300            74.0      67.6         96.9         57.6           66.8         93.5
+     92 probe 0.99           69.5      49.6         91.1         49.5           48.6         93.5   vs token-limit curve at equal tokens: -0.1 pp (95% CI -4.9..+4.6)
+     92 limit 250            72.2      58.2         94.6         54.3           57.1         93.5

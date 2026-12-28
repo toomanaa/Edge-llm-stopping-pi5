@@ -1,0 +1,23 @@
+Prompts with both runs: 100
+Stopped by the probe: 42 of 100 (42.0%)
+Full run hit the token limit (800): 0
+Controller text is the start of the full text (should be 0 failures): 0
+Tokens: full 22602, controller 11257  -> 50.2% fewer
+Share of words cut in stopped answers: median 66%, more than half cut in 31 of 42
+Words cut: median 179, min 24, max 397
+Stopped inside an unfinished code block: 2 answers (code: 2 of 9 stopped code answers)
+
+category           n  stopped  rate %  tokens saved %
+code              10        9    90.0            50.7
+creative          10        2    20.0            13.5
+chat              10        3    30.0            40.8
+math              10        0     0.0             0.0
+translation       10        1    10.0             4.4
+lists_format      10        7    70.0            46.1
+writing_tasks     10        0     0.0             0.0
+opinion_advice    10       10   100.0            73.5
+odd_inputs        10        0     0.0             0.0
+mixed_domain      10       10   100.0            62.2
+
+For comparison, held-out quiz questions (C1 run): stopped 150 of 299 (50.2%)
+Not-stopped answers: highest probe score reached, median 0.944, max 0.989 (threshold 0.99)

@@ -1,0 +1,28 @@
+run D: 299 questions in all modes; extra questions in the file not in the 299-set: 0
+
+== all: 299 questions ==
+mode         acc %  J/question  tokens  stopped %
+full          76.6       138.6     249        0.0
+controller    69.9        73.8     127       50.2
+cap           71.9        82.3     146       47.8
+  controller vs full: accuracy -6.7 pp (-9.7..-4.0); energy ratio 0.532 (0.494..0.572)
+  cap vs full: accuracy -4.7 pp (-7.4..-2.3); energy ratio 0.594 (0.570..0.619)
+  controller vs cap: accuracy -2.0 pp (-4.7..+0.7); energy ratio 0.897 (0.837..0.959)
+
+== factual: 139 questions ==
+mode         acc %  J/question  tokens  stopped %
+full          95.0        13.2      15        0.0
+controller    95.0        12.4      13        2.2
+cap           95.0        13.2      15        0.0
+  controller vs full: accuracy +0.0 pp (+0.0..+0.0); energy ratio 0.941 (0.864..1.003)
+  cap vs full: accuracy +0.0 pp (+0.0..+0.0); energy ratio 1.000 (0.996..1.004)
+  controller vs cap: accuracy +0.0 pp (+0.0..+0.0); energy ratio 0.941 (0.863..1.004)
+
+== explain: 160 questions ==
+mode         acc %  J/question  tokens  stopped %
+full          60.6       247.5     453        0.0
+controller    48.1       127.1     226       91.9
+cap           51.9       142.2     261       89.4
+  controller vs full: accuracy -12.5 pp (-17.5..-7.5); energy ratio 0.513 (0.475..0.553)
+  cap vs full: accuracy -8.8 pp (-13.1..-5.0); energy ratio 0.575 (0.550..0.601)
+  controller vs cap: accuracy -3.8 pp (-8.8..+1.2); energy ratio 0.893 (0.829..0.961)

@@ -1,0 +1,16 @@
+probe accuracy at equal energy minus token-limit accuracy (points; 95% CI over questions)
+  limit 250 (run D): energy 82.3 J: -0.16 (-2.38 to +2.02)
+  limit 300 (run C): energy 94.5 J: -0.03 (-1.64 to +1.57)
+  limit 350 (run B): energy 107.0 J: -0.25 (-1.44 to +0.97)
+  limit 400 (run A): energy 115.7 J: -0.37 (-1.45 to +0.76)
+
+points (accuracy %, J per question):
+  full: 76.6%, 137.6 J
+  pA: 73.6%, 89.6 J
+  pB: 70.9%, 78.9 J
+  pC: 69.9%, 73.3 J
+  pD: 69.9%, 73.8 J
+  cA: 75.6%, 115.7 J
+  cB: 74.9%, 107.0 J
+  cC: 73.9%, 94.5 J
+  cD: 71.9%, 82.3 J

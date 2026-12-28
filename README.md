@@ -5,16 +5,25 @@ The model is Llama-3.2-1B-Instruct (Q4_K_M) running on llama.cpp. Energy was mea
 
 A small probe reads the model's hidden state at sentence ends and decides whether the answer so far is already enough. The controller is written in C++ on top of llama.cpp and checks every second sentence end in a single pass.
 
-## Contributions and where to find them
+## Main results (revised version)
 
-| # | Contribution | Where |
+The main results come from four new device runs with a topic-separated probe, at four quality levels fixed in advance.
+See `experiments/r2_revision/` (start with its README) and `PROTOCOL.md`.
+
+| What | Result | Where |
 |---|---|---|
-| 1 | Hardware-measured energy savings: 47.2% less energy, accuracy -6.0 points; repeated on a cooler board with the same result | `experiments/c1_energy_savings/` (`raw/`, `raw_cool/`) |
-| 2 | Single-pass stopping controller; cost of one check 0.76 J (about 2% extra energy) vs 43.6 J for a server-style check | `src/controller/`, `experiments/c2_check_cost/` |
-| 3 | Comparison with tuned token limits (energy ratio 1.03, 95% CI 0.96-1.10) | `experiments/c1_energy_savings/` (cap 210 run), `experiments/c3_cap_comparison/` |
-| 4 | Headroom of semantic stopping: an oracle saves 42.5% of tokens vs 5.6% for the best token limit that loses no accuracy | `experiments/c4_semantic_potential/` |
-| 5 | Deployment: energy per correct answer 193 J -> 111 J; median wait for an explanation 36 s -> 16 s; battery test on a Raspberry Pi 4: 875 vs 493 answers per charge | derived from the C1 run; battery test in `experiments/c5_deployment/battery/` |
-| - | Behavior on 100 prompts unlike the training data: 46 stopped early; for 29 of these more than half of the words were cut | `experiments/fail_open/` |
+| Energy saved by the learned stopper on the Pi 5 | 25% to 34% less than no stopping (4 levels); accuracy 76.6% -> 73.6 to 69.9% | `experiments/r2_revision/` |
+| Learned stopper against a tuned token limit | at equal energy, accuracy difference within 0.4 points at all levels; no difference detected (intervals include zero) | `experiments/r2_revision/results/` |
+| Cost of a stopping check | 2.2 to 2.5% of running time, about 0.12 s per check | `experiments/r2_revision/results/check_share.txt`, `experiments/c2_check_cost/` |
+| Headroom of semantic stopping (oracle, automatic checker) | 42.5% of tokens vs 5.6% for the best token limit that loses no accuracy | `experiments/c4_semantic_potential/` |
+| Battery test on a Raspberry Pi 4 (earlier probe) | 875 vs 493 answers per charge | `experiments/c5_deployment/battery/` |
+| 100 prompts unlike the training data | 42 stopped early; for 31 of these more than half of the words were cut | `experiments/r2_revision/fail_open/` |
+| Human reading of answers | protocol in `HUMAN_ASSESSMENT_PROTOCOL.md`; results added after the reading | `src/analysis/human_reading/` |
+
+**First submission.** The folders `c1_energy_savings`, `c3_cap_comparison`, `c5_deployment` (except the battery test) and `fail_open` hold the results of the first
+submission (earlier probe `probe_v3`, one token limit of 210 tokens, hotter board). They are kept for the record and are no longer the main results.
+The source used for the first-submission main run is `src/controller/sp_controller_main_run.cpp`; `src/controller/DIFF_main_run_vs_final.txt` shows that
+`full`, `controller` and `cap` behave the same in the final source and that only the two overhead-measurement modes and timing fields were added.
 
 ## Layout
 
@@ -24,7 +33,7 @@ src/controller/       sp_controller.cpp (single-pass controller; modes full, con
 src/probe/            hidden-state extraction, probe training and export
 src/common/           answer checker (correctness.py), power logger
 src/analysis/         analysis and figure scripts (run from the repo root)
-probe/                probe weights (v3 is the one used in the paper) and the output of the v3 training run
+probe/                probe weights (`probe_topic` is the one used in the revised paper; v3 is the first-submission probe) and the output of the training runs
 experiments/          one folder per contribution, with raw files and results
 environment/          pinned versions and setup notes
 docs/                 measurement notes

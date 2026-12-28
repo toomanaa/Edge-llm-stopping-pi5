@@ -1,0 +1,28 @@
+338 answers; no-stopping accuracy 76.3%, mean tokens 256
+threshold: accuracy, mean tokens | gap vs token-limit curve at equal tokens (95% CI)
+  0.7: 62.4%, 84 tok | -2.0 (-4.2 to +0.1)
+  0.8: 63.3%, 89 tok | -1.8 (-3.9 to +0.2)
+  0.9: 65.4%, 97 tok | -1.0 (-3.4 to +1.3)
+  0.95: 66.6%, 104 tok | -0.7 (-3.2 to +1.7)
+  0.97: 67.5%, 111 tok | -0.7 (-3.1 to +1.8)
+  0.98: 67.5%, 117 tok | -1.1 (-3.5 to +1.3)
+  0.99: 69.5%, 127 tok | -0.1 (-2.4 to +2.2)
+  0.995: 70.4%, 138 tok | -0.8 (-2.9 to +1.5)
+  0.998: 71.3%, 149 tok | -0.9 (-2.9 to +1.2)
+  0.999: 73.4%, 161 tok | +0.3 (-1.2 to +1.9)
+token limits: accuracy, mean tokens
+  60: 56.5%, 48
+  80: 58.9%, 60
+  100: 62.1%, 69
+  125: 64.2%, 83
+  150: 66.3%, 96
+  175: 68.0%, 110
+  200: 68.9%, 122
+  225: 71.0%, 136
+  250: 72.2%, 149
+  300: 74.0%, 173
+  350: 74.9%, 197
+  400: 75.4%, 216
+  500: 76.3%, 241
+gap range over thresholds: -2.0 to 0.3
+all intervals include zero: True

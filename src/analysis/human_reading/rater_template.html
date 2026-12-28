@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reading task</title>
+<style>
+body{font-family:Georgia,serif;max-width:860px;margin:20px auto;padding:0 16px;color:#222}
+.q{background:#eef3fa;padding:10px 14px;border-radius:6px;font-weight:bold}
+.t{white-space:pre-wrap;border:1px solid #ccc;padding:14px;border-radius:6px;margin:12px 0;line-height:1.5;background:#fff}
+fieldset{border:1px solid #ccc;margin:10px 0;padding:8px 14px}legend{font-weight:bold}
+label{margin-right:18px;cursor:pointer}
+button{padding:7px 14px;margin:4px 6px 4px 0;font-size:15px}
+#bar{position:sticky;top:0;background:#fff;padding:8px 0;border-bottom:1px solid #ddd}
+.help{font-size:14px;color:#555}
+</style></head><body>
+<div id="bar"><b>Rater __RATER__</b> &nbsp; <span id="prog"></span> &nbsp;
+<button onclick="prev()">&larr; Back</button><button onclick="next()">Next &rarr;</button>
+<button onclick="firstOpen()">First unrated</button><button onclick="exportCsv()">Save results (CSV)</button></div>
+<p class="help">Read the question and the answer. Judge only what you see. Use your own knowledge; do not look up the answer with an AI tool.
+Rate each text on its own, as it is. Your ratings are saved in this browser after every click; press "Save results" at the end of every session too.</p>
+<div id="main"></div>
+<script>
+const RATER="__RATER__", ITEMS=__ITEMS__, KEY="ratings_"+RATER;
+let R={}; try{R=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let i=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+function done(it){const r=R[it.item];return r&&r.acc!=null&&r.comp!=null&&r.fin!=null}
+function render(){
+ const it=ITEMS[i], r=R[it.item]||{};
+ const rad=(name,vals,labels)=>vals.map((v,k)=>`<label><input type="radio" name="${name}" value="${v}" ${String(r[name])===String(v)?"checked":""} onchange="set('${name}','${v}')"> ${labels[k]}</label>`).join("");
+ document.getElementById("main").innerHTML=
+ `<div class="q">Question: ${esc(it.question)}</div><div class="t">${esc(it.text)}</div>
+ <fieldset><legend>1. Factual accuracy</legend>${rad("acc",[0,1,2],["0 - wrong or misleading","1 - partly right","2 - right"])}</fieldset>
+ <fieldset><legend>2. Completeness as an explanation</legend>${rad("comp",[1,2,3],["1 - clearly unfinished or missing the main point","2 - main point covered, something missing","3 - complete"])}</fieldset>
+ <fieldset><legend>3. Does the text read as finished (not cut off mid-thought)?</legend>${rad("fin",["yes","no"],["Yes","No"])}</fieldset>
+ <p>Optional note: <input id="note" style="width:70%" value="${esc(r.note||"")}" oninput="set('note',this.value)"></p>`;
+ document.getElementById("prog").textContent=`Text ${i+1} of ${ITEMS.length} - rated: ${ITEMS.filter(done).length}`;
+ window.scrollTo(0,0);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function set(k,v){const it=ITEMS[i];R[it.item]=R[it.item]||{};R[it.item][k]=v;save();document.getElementById("prog").textContent=`Text ${i+1} of ${ITEMS.length} - rated: ${ITEMS.filter(done).length}`}
+function next(){if(i<ITEMS.length-1){i++;render()}}
+function prev(){if(i>0){i--;render()}}
+function firstOpen(){const k=ITEMS.findIndex(x=>!done(x));if(k>=0){i=k;render()}}
+function exportCsv(){
+ const rows=["rater,item,accuracy,completeness,finished,note"].concat(ITEMS.filter(x=>R[x.item]).map(x=>{const r=R[x.item];return [RATER,x.item,r.acc??"",r.comp??"",r.fin??"",'"'+String(r.note||"").replace(/"/g,'""')+'"'].join(",")}));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download=`ratings_${RATER}.csv`;a.click();
+}
+firstOpen();render();
+</script></body></html>

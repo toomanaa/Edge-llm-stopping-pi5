@@ -1,0 +1,4 @@
+runA_runs.jsonl: checks take 2.54% of controller running time; 766 checks; mean 0.222 s per check that needed a forward pass (437 of them)
+runB_runs.jsonl: checks take 2.23% of controller running time; 665 checks; mean 0.206 s per check that needed a forward pass (360 of them)
+runC_runs.jsonl: checks take 2.22% of controller running time; 623 checks; mean 0.211 s per check that needed a forward pass (327 of them)
+runD_runs.jsonl: checks take 2.23% of controller running time; 623 checks; mean 0.211 s per check that needed a forward pass (327 of them)

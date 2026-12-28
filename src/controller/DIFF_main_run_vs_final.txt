@@ -1,0 +1,46 @@
+79c79,81
+<     std::string mode;     // full | controller | cap
+---
+>     std::string mode;     // full | controller | cap | check_single | check_reencode
+>                           // check_single / check_reencode: run the probe checks but never stop (overhead measurement)
+>     llama_context * ctx2 = nullptr;   // second context, used only by check_reencode
+88a91
+>     std::vector<double> check_s; std::vector<int> check_tok;   // time and token count of every probe check
+126c129
+<             if (c.mode != "controller" && !c.dump) continue;
+---
+>             if (c.mode != "controller" && c.mode != "check_single" && c.mode != "check_reencode" && !c.dump) continue;
+140c143,150
+<             if (aligned) {
+---
+>             if (c.mode == "check_reencode" && c.ctx2) {
+>                 // server-style check: read the whole prompt + text so far again in a separate context with an empty
+>                 // cache, as the /embeddings request did; the generation context is left untouched
+>                 llama_memory_clear(llama_get_memory(c.ctx2), true);
+>                 bool ok2 = decode_range(c.ctx2, P, 0, P.size());
+>                 const float * e3 = ok2 ? llama_get_embeddings_ith(c.ctx2, -1) : nullptr;
+>                 h = e3 ? std::vector<float>(e3, e3 + n_embd) : std::vector<float>();
+>             } else if (aligned) {
+153a164
+>             r.check_s.push_back(now_s() - c0); r.check_tok.push_back((int) P.size());
+155c166
+<             if (!c.dump && p >= c.threshold) { text.resize(j); r.stopped = true; r.end_reason = "probe_stop"; stop = true; }
+---
+>             if (!c.dump && c.mode == "controller" && p >= c.threshold) { text.resize(j); r.stopped = true; r.end_reason = "probe_stop"; stop = true; }
+211a223,227
+>     llama_context * ctx2 = nullptr;
+>     if (modes.find("check_reencode") != std::string::npos) {
+>         ctx2 = llama_init_from_model(model, cp);
+>         if (!ctx2) { fprintf(stderr, "second context failed\n"); return 1; }
+>     }
+231c247
+<             Cfg cc = c; cc.mode = m;
+---
+>             Cfg cc = c; cc.mode = m; cc.ctx2 = ctx2;
+239c255,256
+<                       {"check_overhead_seconds", r.overhead_s}, {"p_safe", r.ps}};
+---
+>                       {"check_overhead_seconds", r.overhead_s}, {"p_safe", r.ps},
+>                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok}};
+244a262
+>     if (ctx2) llama_free(ctx2);
