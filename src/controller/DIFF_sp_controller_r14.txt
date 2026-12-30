@@ -42,7 +42,7 @@
 >     double ent_thr = 0.0; // entropy mode: stop when the entropy at a check is below this
 >     bool log_ent = false; // record the entropy at every sentence end
 91a119
->     std::vector<double> ent_all, ent_checks; double ent_s = 0;  // entropy at every sentence end, at the checks, time spent computing it
+>     std::vector<double> ent_all, ent_checks; std::vector<int> bnd_tok, bnd_off; double ent_s = 0;  // entropy at every sentence end, at the checks, time spent computing it
 117a146,151
 >         double ent_now = -1;   // entropy of the distribution that produced this token, only computed when it carries a sentence end
 >         if (c.mode == "entropy" || c.log_ent) {
@@ -53,7 +53,7 @@
 125c159,167
 <             if (c.mode == "cap") {
 ---
->             if (ent_now >= 0 && (c.mode == "entropy" || c.log_ent)) r.ent_all.push_back(ent_now);
+>             if (ent_now >= 0 && (c.mode == "entropy" || c.log_ent)) { r.ent_all.push_back(ent_now); r.bnd_tok.push_back(r.n_tokens); r.bnd_off.push_back((int) j); }
 >             if (c.mode == "entropy") {
 >                 if (++since_check < c.every_n) continue;
 >                 since_check = 0;
@@ -85,9 +85,10 @@
 >                 if (cap_factual <= 0 || cap_explain <= 0) { fprintf(stderr, "cap_task needs --cap-factual and --cap-explain\n"); return 2; }
 >                 cc.cap = (qtype == "explain") ? cap_explain : cap_factual;
 >             }
-256c311,313
+256c311,314
 <                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok}};
 ---
 >                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok},
 >                       {"type", qtype}, {"stopped", r.stopped}, {"cap_used", cc.cap},
->                       {"ent_at_boundaries", r.ent_all}, {"ent_at_checks", r.ent_checks}, {"entropy_seconds", r.ent_s}};
+>                       {"ent_at_boundaries", r.ent_all}, {"boundary_tokens", r.bnd_tok}, {"boundary_offsets", r.bnd_off},
+>                       {"ent_at_checks", r.ent_checks}, {"entropy_seconds", r.ent_s}};

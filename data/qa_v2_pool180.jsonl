@@ -1,0 +1,180 @@
+{"question": "Explain how eclipses happening works.", "answers": ["shadow", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0002"}
+{"question": "What does CPU stand for?", "answers": ["central processing unit"], "match_mode": "any", "type": "factual", "id": "qav2_0006"}
+{"question": "Explain how optical illusions tricking the brain works.", "answers": ["perception", "brain"], "match_mode": "all", "type": "explain", "id": "qav2_0008"}
+{"question": "Explain how caffeine keeping people awake works.", "answers": ["adenosine", "receptor"], "match_mode": "all", "type": "explain", "id": "qav2_0011"}
+{"question": "Can you explain what causes solar eclipses are rare?", "answers": ["orbit", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0022"}
+{"question": "Explain how compound interest making money grow faster over time works.", "answers": ["interest", "principal"], "match_mode": "all", "type": "explain", "id": "qav2_0033"}
+{"question": "Can you explain what causes rockets need so much fuel?", "answers": ["thrust", "mass"], "match_mode": "all", "type": "explain", "id": "qav2_0050"}
+{"question": "What planet has the most moons?", "answers": ["saturn", "jupiter"], "match_mode": "any", "type": "factual", "id": "qav2_0057"}
+{"question": "What is the reason behind the universe expanding?", "answers": ["space", "galaxies"], "match_mode": "all", "type": "explain", "id": "qav2_0061"}
+{"question": "What is the reason behind supply and demand affecting prices?", "answers": ["supply", "demand"], "match_mode": "all", "type": "explain", "id": "qav2_0062"}
+{"question": "Explain how humans dream while sleeping works.", "answers": ["brain", "rem"], "match_mode": "all", "type": "explain", "id": "qav2_0076"}
+{"question": "Can you explain what causes the sky being blue?", "answers": ["scattering", "wavelength"], "match_mode": "all", "type": "explain", "id": "qav2_0083"}
+{"question": "What is the tallest animal in the world?", "answers": ["giraffe"], "match_mode": "any", "type": "factual", "id": "qav2_0093"}
+{"question": "Can you explain what causes antibiotics fighting infections?", "answers": ["bacteria", "cell wall"], "match_mode": "all", "type": "explain", "id": "qav2_0104"}
+{"question": "What causes soap helps clean things?", "answers": ["molecules", "grease"], "match_mode": "all", "type": "explain", "id": "qav2_0112"}
+{"question": "Can you explain what causes fruit turns brown after being cut?", "answers": ["oxidation", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0113"}
+{"question": "Explain how antibiotics fighting infections works.", "answers": ["bacteria", "cell wall"], "match_mode": "all", "type": "explain", "id": "qav2_0131"}
+{"question": "What causes allergies happen?", "answers": ["immune system", "allergen"], "match_mode": "all", "type": "explain", "id": "qav2_0146"}
+{"question": "Explain how the sky being blue works.", "answers": ["scattering", "wavelength"], "match_mode": "all", "type": "explain", "id": "qav2_0156"}
+{"question": "What is the reason behind fruit turns brown after being cut?", "answers": ["oxidation", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0165"}
+{"question": "Explain how fiber optic cables carry data so fast works.", "answers": ["light", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0168"}
+{"question": "Explain how some plants are carnivorous works.", "answers": ["nutrients", "soil"], "match_mode": "all", "type": "explain", "id": "qav2_0187"}
+{"question": "Can you explain what causes humans dream while sleeping?", "answers": ["brain", "rem"], "match_mode": "all", "type": "explain", "id": "qav2_0195"}
+{"question": "What is the reason behind the sky being blue?", "answers": ["scattering", "wavelength"], "match_mode": "all", "type": "explain", "id": "qav2_0196"}
+{"question": "Explain how thunder and lightning works.", "answers": ["electric", "charge"], "match_mode": "all", "type": "explain", "id": "qav2_0200"}
+{"question": "What is the smallest country in the world?", "answers": ["vatican"], "match_mode": "any", "type": "factual", "id": "qav2_0202"}
+{"question": "In what country is the Taj Mahal located?", "answers": ["india"], "match_mode": "any", "type": "factual", "id": "qav2_0207"}
+{"question": "What is the reason behind plastic taking so long to decompose?", "answers": ["polymer", "chemical"], "match_mode": "all", "type": "explain", "id": "qav2_0215"}
+{"question": "What is the reason behind hair turning gray with age?", "answers": ["melanin", "pigment"], "match_mode": "all", "type": "explain", "id": "qav2_0216"}
+{"question": "Explain how computers overheating works.", "answers": ["processor", "heat"], "match_mode": "all", "type": "explain", "id": "qav2_0219"}
+{"question": "What causes cats can see in the dark?", "answers": ["eyes", "retina"], "match_mode": "all", "type": "explain", "id": "qav2_0222"}
+{"question": "What causes the seasons changing?", "answers": ["axis", "tilt"], "match_mode": "all", "type": "explain", "id": "qav2_0229"}
+{"question": "What is the reason behind placebo effects working?", "answers": ["brain", "expectation"], "match_mode": "all", "type": "explain", "id": "qav2_0235"}
+{"question": "Who wrote The Catcher in the Rye?", "answers": ["j.d. salinger", "salinger"], "match_mode": "any", "type": "factual", "id": "qav2_0237"}
+{"question": "What is the reason behind optical illusions tricking the brain?", "answers": ["perception", "brain"], "match_mode": "all", "type": "explain", "id": "qav2_0241"}
+{"question": "Explain how twins can look identical works.", "answers": ["genetics", "embryo"], "match_mode": "all", "type": "explain", "id": "qav2_0245"}
+{"question": "What is the largest artery in the human body?", "answers": ["aorta"], "match_mode": "any", "type": "factual", "id": "qav2_0253"}
+{"question": "What causes GPS being able to find your location?", "answers": ["satellite", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0257"}
+{"question": "Explain how bees making honey works.", "answers": ["nectar", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0259"}
+{"question": "Can you explain what causes some plants are carnivorous?", "answers": ["nutrients", "soil"], "match_mode": "all", "type": "explain", "id": "qav2_0266"}
+{"question": "What causes mirrors reflecting light?", "answers": ["reflection", "surface"], "match_mode": "all", "type": "explain", "id": "qav2_0268"}
+{"question": "Explain how the internet working across the world works.", "answers": ["network", "data"], "match_mode": "all", "type": "explain", "id": "qav2_0272"}
+{"question": "Can you explain what causes World War I started?", "answers": ["alliances", "assassination"], "match_mode": "all", "type": "explain", "id": "qav2_0285"}
+{"question": "What is the name of NASA's most famous space telescope?", "answers": ["hubble"], "match_mode": "any", "type": "factual", "id": "qav2_0286"}
+{"question": "Can you explain what causes rust forming on metal?", "answers": ["oxygen", "iron"], "match_mode": "all", "type": "explain", "id": "qav2_0305"}
+{"question": "Explain how leaves changing color in autumn works.", "answers": ["chlorophyll", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_0306"}
+{"question": "Explain how solar eclipses are rare works.", "answers": ["orbit", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0312"}
+{"question": "Explain how cats can see in the dark works.", "answers": ["eyes", "retina"], "match_mode": "all", "type": "explain", "id": "qav2_0313"}
+{"question": "What is the reason behind animals hibernating in winter?", "answers": ["energy", "food"], "match_mode": "all", "type": "explain", "id": "qav2_0321"}
+{"question": "What causes the internet working across the world?", "answers": ["network", "data"], "match_mode": "all", "type": "explain", "id": "qav2_0322"}
+{"question": "What is the reason behind greenhouse gases causing warming?", "answers": ["heat", "atmosphere"], "match_mode": "all", "type": "explain", "id": "qav2_0328"}
+{"question": "Explain how rust forming on metal works.", "answers": ["oxygen", "iron"], "match_mode": "all", "type": "explain", "id": "qav2_0340"}
+{"question": "Who painted the Sistine Chapel ceiling?", "answers": ["michelangelo"], "match_mode": "any", "type": "factual", "id": "qav2_0354"}
+{"question": "Can you explain what causes eclipses happening?", "answers": ["shadow", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0355"}
+{"question": "What is the reason behind the internet working across the world?", "answers": ["network", "data"], "match_mode": "all", "type": "explain", "id": "qav2_0359"}
+{"question": "Can you explain what causes the seasons changing?", "answers": ["axis", "tilt"], "match_mode": "all", "type": "explain", "id": "qav2_0363"}
+{"question": "Do you know the capital city of Ireland?", "answers": ["dublin"], "match_mode": "any", "type": "factual", "id": "qav2_0366"}
+{"question": "Who was the first person to walk on the Moon?", "answers": ["neil armstrong", "armstrong"], "match_mode": "any", "type": "factual", "id": "qav2_0377"}
+{"question": "What is the reason behind some plants are carnivorous?", "answers": ["nutrients", "soil"], "match_mode": "all", "type": "explain", "id": "qav2_0380"}
+{"question": "What is the reason behind caffeine keeping people awake?", "answers": ["adenosine", "receptor"], "match_mode": "all", "type": "explain", "id": "qav2_0383"}
+{"question": "What causes compound interest making money grow faster over time?", "answers": ["interest", "principal"], "match_mode": "all", "type": "explain", "id": "qav2_0398"}
+{"question": "Can you explain what causes compound interest making money grow faster over time?", "answers": ["interest", "principal"], "match_mode": "all", "type": "explain", "id": "qav2_0408"}
+{"question": "What causes teeth getting cavities?", "answers": ["bacteria", "enamel"], "match_mode": "all", "type": "explain", "id": "qav2_0413"}
+{"question": "What causes bread goes stale?", "answers": ["starch", "moisture"], "match_mode": "all", "type": "explain", "id": "qav2_0436"}
+{"question": "What vitamin do you get primarily from sunlight?", "answers": ["vitamin d"], "match_mode": "any", "type": "factual", "id": "qav2_0441"}
+{"question": "What is the best-selling video game console of all time?", "answers": ["playstation 2", "ps2"], "match_mode": "any", "type": "factual", "id": "qav2_0457"}
+{"question": "What is the most populous city in the world?", "answers": ["tokyo"], "match_mode": "any", "type": "factual", "id": "qav2_0465"}
+{"question": "What is the tallest building in the world?", "answers": ["burj khalifa"], "match_mode": "any", "type": "factual", "id": "qav2_0478"}
+{"question": "What is the reason behind fiber optic cables carry data so fast?", "answers": ["light", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0492"}
+{"question": "What is the reason behind rockets need so much fuel?", "answers": ["thrust", "mass"], "match_mode": "all", "type": "explain", "id": "qav2_0493"}
+{"question": "What causes rust forming on metal?", "answers": ["oxygen", "iron"], "match_mode": "all", "type": "explain", "id": "qav2_0494"}
+{"question": "Can you explain what causes teeth getting cavities?", "answers": ["bacteria", "enamel"], "match_mode": "all", "type": "explain", "id": "qav2_0496"}
+{"question": "Explain how rockets need so much fuel works.", "answers": ["thrust", "mass"], "match_mode": "all", "type": "explain", "id": "qav2_0501"}
+{"question": "What is the reason behind passwords needing to be encrypted?", "answers": ["encryption", "security"], "match_mode": "all", "type": "explain", "id": "qav2_0506"}
+{"question": "What causes supply and demand affecting prices?", "answers": ["supply", "demand"], "match_mode": "all", "type": "explain", "id": "qav2_0507"}
+{"question": "Explain how placebo effects working works.", "answers": ["brain", "expectation"], "match_mode": "all", "type": "explain", "id": "qav2_0517"}
+{"question": "What is the reason behind solar eclipses are rare?", "answers": ["orbit", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0519"}
+{"question": "Can you explain what causes fiber optic cables carry data so fast?", "answers": ["light", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0533"}
+{"question": "What causes hair turning gray with age?", "answers": ["melanin", "pigment"], "match_mode": "all", "type": "explain", "id": "qav2_0547"}
+{"question": "What causes people get jet lag?", "answers": ["circadian", "time zone"], "match_mode": "all", "type": "explain", "id": "qav2_0550"}
+{"question": "What causes mountains are colder than valleys?", "answers": ["altitude", "pressure"], "match_mode": "all", "type": "explain", "id": "qav2_0560"}
+{"question": "Can you explain what causes supply and demand affecting prices?", "answers": ["supply", "demand"], "match_mode": "all", "type": "explain", "id": "qav2_0566"}
+{"question": "Explain how the moon having phases works.", "answers": ["orbit", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_0567"}
+{"question": "What is the smallest planet in our solar system?", "answers": ["mercury"], "match_mode": "any", "type": "factual", "id": "qav2_0574"}
+{"question": "What is the reason behind twins can look identical?", "answers": ["genetics", "embryo"], "match_mode": "all", "type": "explain", "id": "qav2_0580"}
+{"question": "Can you explain what causes cats can see in the dark?", "answers": ["eyes", "retina"], "match_mode": "all", "type": "explain", "id": "qav2_0583"}
+{"question": "Explain how mountains are colder than valleys works.", "answers": ["altitude", "pressure"], "match_mode": "all", "type": "explain", "id": "qav2_0584"}
+{"question": "Explain how shadows change length during the day works.", "answers": ["sun", "angle"], "match_mode": "all", "type": "explain", "id": "qav2_0595"}
+{"question": "Can you explain what causes hair turning gray with age?", "answers": ["melanin", "pigment"], "match_mode": "all", "type": "explain", "id": "qav2_0599"}
+{"question": "Can you explain what causes mountains are colder than valleys?", "answers": ["altitude", "pressure"], "match_mode": "all", "type": "explain", "id": "qav2_0605"}
+{"question": "What causes shadows change length during the day?", "answers": ["sun", "angle"], "match_mode": "all", "type": "explain", "id": "qav2_0608"}
+{"question": "Can you explain what causes people get jet lag?", "answers": ["circadian", "time zone"], "match_mode": "all", "type": "explain", "id": "qav2_0609"}
+{"question": "What is the reason behind the Cold War happened?", "answers": ["ideology", "nuclear"], "match_mode": "all", "type": "explain", "id": "qav2_0618"}
+{"question": "What causes computers overheating?", "answers": ["processor", "heat"], "match_mode": "all", "type": "explain", "id": "qav2_0622"}
+{"question": "What organization is headquartered in New York and promotes world peace?", "answers": ["united nations", "un"], "match_mode": "any", "type": "factual", "id": "qav2_0629"}
+{"question": "Can you explain what causes bees making honey?", "answers": ["nectar", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0636"}
+{"question": "What is the reason behind mirrors reflecting light?", "answers": ["reflection", "surface"], "match_mode": "all", "type": "explain", "id": "qav2_0642"}
+{"question": "What is the reason behind the seasons changing?", "answers": ["axis", "tilt"], "match_mode": "all", "type": "explain", "id": "qav2_0653"}
+{"question": "Explain how greenhouse gases causing warming works.", "answers": ["heat", "atmosphere"], "match_mode": "all", "type": "explain", "id": "qav2_0655"}
+{"question": "What causes fruit turns brown after being cut?", "answers": ["oxidation", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0659"}
+{"question": "Who is the founder of Tesla and SpaceX?", "answers": ["elon musk", "musk"], "match_mode": "any", "type": "factual", "id": "qav2_0660"}
+{"question": "Who wrote The Hobbit?", "answers": ["tolkien"], "match_mode": "any", "type": "factual", "id": "qav2_0671"}
+{"question": "Can you explain what causes passwords needing to be encrypted?", "answers": ["encryption", "security"], "match_mode": "all", "type": "explain", "id": "qav2_0683"}
+{"question": "Can you explain what causes the moon having phases?", "answers": ["orbit", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_0684"}
+{"question": "Explain how fruit turns brown after being cut works.", "answers": ["oxidation", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0688"}
+{"question": "What causes thunder and lightning?", "answers": ["electric", "charge"], "match_mode": "all", "type": "explain", "id": "qav2_0691"}
+{"question": "What is the reason behind thunder and lightning?", "answers": ["electric", "charge"], "match_mode": "all", "type": "explain", "id": "qav2_0692"}
+{"question": "What causes passwords needing to be encrypted?", "answers": ["encryption", "security"], "match_mode": "all", "type": "explain", "id": "qav2_0696"}
+{"question": "Can you explain what causes bread goes stale?", "answers": ["starch", "moisture"], "match_mode": "all", "type": "explain", "id": "qav2_0698"}
+{"question": "What causes caffeine keeping people awake?", "answers": ["adenosine", "receptor"], "match_mode": "all", "type": "explain", "id": "qav2_0705"}
+{"question": "What causes World War I started?", "answers": ["alliances", "assassination"], "match_mode": "all", "type": "explain", "id": "qav2_0708"}
+{"question": "Can you explain what causes caffeine keeping people awake?", "answers": ["adenosine", "receptor"], "match_mode": "all", "type": "explain", "id": "qav2_0710"}
+{"question": "Explain how allergies happen works.", "answers": ["immune system", "allergen"], "match_mode": "all", "type": "explain", "id": "qav2_0713"}
+{"question": "Can you explain what causes GPS being able to find your location?", "answers": ["satellite", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0715"}
+{"question": "What causes eclipses happening?", "answers": ["shadow", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0716"}
+{"question": "Explain how teeth getting cavities works.", "answers": ["bacteria", "enamel"], "match_mode": "all", "type": "explain", "id": "qav2_0722"}
+{"question": "Who invented the light bulb?", "answers": ["thomas edison", "edison"], "match_mode": "any", "type": "factual", "id": "qav2_0725"}
+{"question": "What causes greenhouse gases causing warming?", "answers": ["heat", "atmosphere"], "match_mode": "all", "type": "explain", "id": "qav2_0728"}
+{"question": "What metal is liquid at room temperature?", "answers": ["mercury"], "match_mode": "any", "type": "factual", "id": "qav2_0735"}
+{"question": "Who was the first President of the United States?", "answers": ["george washington", "washington"], "match_mode": "any", "type": "factual", "id": "qav2_0738"}
+{"question": "What causes solar eclipses are rare?", "answers": ["orbit", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0750"}
+{"question": "What is the fastest land animal?", "answers": ["cheetah"], "match_mode": "any", "type": "factual", "id": "qav2_0759"}
+{"question": "Explain how bread goes stale works.", "answers": ["starch", "moisture"], "match_mode": "all", "type": "explain", "id": "qav2_0762"}
+{"question": "What is the reason behind bees making honey?", "answers": ["nectar", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_0774"}
+{"question": "Explain how hair turning gray with age works.", "answers": ["melanin", "pigment"], "match_mode": "all", "type": "explain", "id": "qav2_0778"}
+{"question": "Can you explain what causes mirrors reflecting light?", "answers": ["reflection", "surface"], "match_mode": "all", "type": "explain", "id": "qav2_0799"}
+{"question": "What causes popcorn pops?", "answers": ["moisture", "pressure"], "match_mode": "all", "type": "explain", "id": "qav2_0801"}
+{"question": "Can you explain what causes thunder and lightning?", "answers": ["electric", "charge"], "match_mode": "all", "type": "explain", "id": "qav2_0803"}
+{"question": "What causes leaves changing color in autumn?", "answers": ["chlorophyll", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_0805"}
+{"question": "Can you explain what causes twins can look identical?", "answers": ["genetics", "embryo"], "match_mode": "all", "type": "explain", "id": "qav2_0807"}
+{"question": "Explain how animals hibernating in winter works.", "answers": ["energy", "food"], "match_mode": "all", "type": "explain", "id": "qav2_0812"}
+{"question": "What causes the sky being blue?", "answers": ["scattering", "wavelength"], "match_mode": "all", "type": "explain", "id": "qav2_0816"}
+{"question": "In what city was John F. Kennedy assassinated?", "answers": ["dallas"], "match_mode": "any", "type": "factual", "id": "qav2_0824"}
+{"question": "Explain how the universe expanding works.", "answers": ["space", "galaxies"], "match_mode": "all", "type": "explain", "id": "qav2_0837"}
+{"question": "What causes twins can look identical?", "answers": ["genetics", "embryo"], "match_mode": "all", "type": "explain", "id": "qav2_0842"}
+{"question": "What is the reason behind rust forming on metal?", "answers": ["oxygen", "iron"], "match_mode": "all", "type": "explain", "id": "qav2_0846"}
+{"question": "What is the tallest mountain in the world?", "answers": ["everest"], "match_mode": "any", "type": "factual", "id": "qav2_0849"}
+{"question": "What causes fiber optic cables carry data so fast?", "answers": ["light", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0854"}
+{"question": "What causes some plants are carnivorous?", "answers": ["nutrients", "soil"], "match_mode": "all", "type": "explain", "id": "qav2_0866"}
+{"question": "Explain how GPS being able to find your location works.", "answers": ["satellite", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0869"}
+{"question": "Can you explain what causes the internet working across the world?", "answers": ["network", "data"], "match_mode": "all", "type": "explain", "id": "qav2_0870"}
+{"question": "Can you explain what causes leaves changing color in autumn?", "answers": ["chlorophyll", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_0879"}
+{"question": "Can you explain what causes placebo effects working?", "answers": ["brain", "expectation"], "match_mode": "all", "type": "explain", "id": "qav2_0881"}
+{"question": "Explain how the seasons changing works.", "answers": ["axis", "tilt"], "match_mode": "all", "type": "explain", "id": "qav2_0888"}
+{"question": "What is the largest fish in the world?", "answers": ["whale shark"], "match_mode": "any", "type": "factual", "id": "qav2_0890"}
+{"question": "What is the powerhouse of the cell?", "answers": ["mitochondria"], "match_mode": "any", "type": "factual", "id": "qav2_0893"}
+{"question": "What causes optical illusions tricking the brain?", "answers": ["perception", "brain"], "match_mode": "all", "type": "explain", "id": "qav2_0897"}
+{"question": "Explain how people get jet lag works.", "answers": ["circadian", "time zone"], "match_mode": "all", "type": "explain", "id": "qav2_0901"}
+{"question": "Explain how mirrors reflecting light works.", "answers": ["reflection", "surface"], "match_mode": "all", "type": "explain", "id": "qav2_0907"}
+{"question": "What causes placebo effects working?", "answers": ["brain", "expectation"], "match_mode": "all", "type": "explain", "id": "qav2_0909"}
+{"question": "What causes humans dream while sleeping?", "answers": ["brain", "rem"], "match_mode": "all", "type": "explain", "id": "qav2_0912"}
+{"question": "What is the reason behind allergies happen?", "answers": ["immune system", "allergen"], "match_mode": "all", "type": "explain", "id": "qav2_0913"}
+{"question": "What causes animals hibernating in winter?", "answers": ["energy", "food"], "match_mode": "all", "type": "explain", "id": "qav2_0917"}
+{"question": "What causes the universe expanding?", "answers": ["space", "galaxies"], "match_mode": "all", "type": "explain", "id": "qav2_0926"}
+{"question": "What is the reason behind computers overheating?", "answers": ["processor", "heat"], "match_mode": "all", "type": "explain", "id": "qav2_0930"}
+{"question": "What is the reason behind compound interest making money grow faster over time?", "answers": ["interest", "principal"], "match_mode": "all", "type": "explain", "id": "qav2_0933"}
+{"question": "Who invented the telephone?", "answers": ["alexander graham bell", "bell"], "match_mode": "any", "type": "factual", "id": "qav2_0934"}
+{"question": "What causes antibiotics fighting infections?", "answers": ["bacteria", "cell wall"], "match_mode": "all", "type": "explain", "id": "qav2_0947"}
+{"question": "Explain how supply and demand affecting prices works.", "answers": ["supply", "demand"], "match_mode": "all", "type": "explain", "id": "qav2_0954"}
+{"question": "What is the reason behind humans dream while sleeping?", "answers": ["brain", "rem"], "match_mode": "all", "type": "explain", "id": "qav2_0963"}
+{"question": "What is the reason behind GPS being able to find your location?", "answers": ["satellite", "signal"], "match_mode": "all", "type": "explain", "id": "qav2_0967"}
+{"question": "Explain how fermentation is used to make foods like yogurt works.", "answers": ["bacteria", "culture"], "match_mode": "all", "type": "explain", "id": "qav2_0974"}
+{"question": "Can you explain what causes shadows change length during the day?", "answers": ["sun", "angle"], "match_mode": "all", "type": "explain", "id": "qav2_0976"}
+{"question": "What is the reason behind people get jet lag?", "answers": ["circadian", "time zone"], "match_mode": "all", "type": "explain", "id": "qav2_0977"}
+{"question": "What is the reason behind World War I started?", "answers": ["alliances", "assassination"], "match_mode": "all", "type": "explain", "id": "qav2_0981"}
+{"question": "Can you explain what causes the Cold War happened?", "answers": ["ideology", "nuclear"], "match_mode": "all", "type": "explain", "id": "qav2_0985"}
+{"question": "Do you know the capital city of Japan?", "answers": ["tokyo"], "match_mode": "any", "type": "factual", "id": "qav2_0993"}
+{"question": "Explain how World War I started works.", "answers": ["alliances", "assassination"], "match_mode": "all", "type": "explain", "id": "qav2_0994"}
+{"question": "Can you explain what causes the universe expanding?", "answers": ["space", "galaxies"], "match_mode": "all", "type": "explain", "id": "qav2_0996"}
+{"question": "What is the reason behind eclipses happening?", "answers": ["shadow", "alignment"], "match_mode": "all", "type": "explain", "id": "qav2_0999"}
+{"question": "What is the reason behind bread goes stale?", "answers": ["starch", "moisture"], "match_mode": "all", "type": "explain", "id": "qav2_1001"}
+{"question": "Can you explain what causes animals hibernating in winter?", "answers": ["energy", "food"], "match_mode": "all", "type": "explain", "id": "qav2_1004"}
+{"question": "Can you explain what causes allergies happen?", "answers": ["immune system", "allergen"], "match_mode": "all", "type": "explain", "id": "qav2_1011"}
+{"question": "Can you explain what causes optical illusions tricking the brain?", "answers": ["perception", "brain"], "match_mode": "all", "type": "explain", "id": "qav2_1012"}
+{"question": "Can you explain what causes greenhouse gases causing warming?", "answers": ["heat", "atmosphere"], "match_mode": "all", "type": "explain", "id": "qav2_1015"}
+{"question": "What is the reason behind teeth getting cavities?", "answers": ["bacteria", "enamel"], "match_mode": "all", "type": "explain", "id": "qav2_1019"}
+{"question": "What language has the most native speakers in the world?", "answers": ["mandarin", "chinese"], "match_mode": "any", "type": "factual", "id": "qav2_1032"}
+{"question": "What causes bees making honey?", "answers": ["nectar", "enzyme"], "match_mode": "all", "type": "explain", "id": "qav2_1033"}
+{"question": "Can you explain what causes computers overheating?", "answers": ["processor", "heat"], "match_mode": "all", "type": "explain", "id": "qav2_1039"}
+{"question": "What is the reason behind leaves changing color in autumn?", "answers": ["chlorophyll", "sunlight"], "match_mode": "all", "type": "explain", "id": "qav2_1059"}

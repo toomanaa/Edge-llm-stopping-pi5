@@ -116,7 +116,7 @@ struct Run {
     std::string text; bool stopped = false; int n_tokens = 0, n_checks = 0, n_rollbacks = 0;
     double t0 = 0, t1 = 0, overhead_s = 0; std::vector<double> ps; std::string end_reason;
     std::vector<double> check_s; std::vector<int> check_tok;   // time and token count of every probe check
-    std::vector<double> ent_all, ent_checks; double ent_s = 0;  // entropy at every sentence end, at the checks, time spent computing it
+    std::vector<double> ent_all, ent_checks; std::vector<int> bnd_tok, bnd_off; double ent_s = 0;  // entropy at every sentence end, at the checks, time spent computing it
 };
 
 static Run generate(llama_model * model, llama_context * ctx, const Probe & probe, const Cfg & c,
@@ -156,7 +156,7 @@ static Run generate(llama_model * model, llama_context * ctx, const Probe & prob
         bool stop = false;
         for (size_t j = scan; j < text.size() && !stop; ++j) {
             if (!is_boundary_at(text, j)) continue;
-            if (ent_now >= 0 && (c.mode == "entropy" || c.log_ent)) r.ent_all.push_back(ent_now);
+            if (ent_now >= 0 && (c.mode == "entropy" || c.log_ent)) { r.ent_all.push_back(ent_now); r.bnd_tok.push_back(r.n_tokens); r.bnd_off.push_back((int) j); }
             if (c.mode == "entropy") {
                 if (++since_check < c.every_n) continue;
                 since_check = 0;
@@ -310,7 +310,8 @@ int main(int argc, char ** argv) {
                       {"check_overhead_seconds", r.overhead_s}, {"p_safe", r.ps},
                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok},
                       {"type", qtype}, {"stopped", r.stopped}, {"cap_used", cc.cap},
-                      {"ent_at_boundaries", r.ent_all}, {"ent_at_checks", r.ent_checks}, {"entropy_seconds", r.ent_s}};
+                      {"ent_at_boundaries", r.ent_all}, {"boundary_tokens", r.bnd_tok}, {"boundary_offsets", r.bnd_off},
+                      {"ent_at_checks", r.ent_checks}, {"entropy_seconds", r.ent_s}};
             fout << o.dump(-1, ' ', false, json::error_handler_t::replace) << "\n"; fout.flush();
             if (c.dump) { for (auto & d : dumpj) { d["id"] = id; fdump << d.dump(-1, ' ', false, json::error_handler_t::replace) << "\n"; } fdump.flush(); }
             fprintf(stderr, "[%d] %s %-10s tokens=%d checks=%d %s %.1fs\n", n, id.c_str(), m.c_str(), r.n_tokens, r.n_checks, r.end_reason.c_str(), r.t1 - r.t0);

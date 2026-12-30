@@ -1,12 +1,12 @@
 #!/bin/bash
-# Reviewer 1.4 runs (see PROTOCOL_ADDENDUM_R1.md). Start from anywhere:
+# Reviewer 1.4 runs, part A (see PROTOCOL_ADDENDUM_R1.md and its amendment). Start from anywhere:
 #   nohup bash ~/e1/run_r14.sh > ~/e1/out/r14_master.log 2>&1 &
 # A run that finished leaves out/<name>.done and is skipped if the script is started again.
 # A run that did not finish is deleted and done again from the start.
 cd ~/e1 || exit 1
 mkdir -p out
 MODEL=${MODEL:-models/llama-3.2-1b-instruct-q4_k_m.gguf}
-DATA=qa_v2_heldout299.jsonl
+DATA=${DATA:-qa_v2_heldout299.jsonl}
 BIN=./sp_controller_r14
 PROBE=probe_topic.txt
 run_one () {
@@ -27,18 +27,14 @@ run_one () {
   sleep 60
 }
 if [ "$1" != "--source-only" ]; then
+# Part A. The entropy runs (part B) are started later, after the entropy thresholds have been set from the pool run.
+DATA=qa_v2_pool180.jsonl run_one pool_ent --modes full --log-entropy
 run_one drift0 --modes full --limit 40
 run_one conc1  --modes full --system "You are a helpful assistant. Answer the user's question clearly and correctly. Keep your answer short."
 run_one conc2  --modes full --user-suffix " Answer in at most two sentences."
-run_one ent1   --modes entropy --entropy-threshold 0.0001
-run_one ent2   --modes entropy --entropy-threshold 0.0002
-run_one ent3   --modes entropy --entropy-threshold 0.005
-run_one ent4   --modes entropy --entropy-threshold 0.02
 run_one tcap98 --modes cap_task --cap-factual 60 --cap-explain 400
 run_one tcap96 --modes cap_task --cap-factual 40 --cap-explain 350
 run_one tcap94 --modes cap_task --cap-factual 40 --cap-explain 300
 run_one tcap92 --modes cap_task --cap-factual 40 --cap-explain 250
-run_one ent0   --modes entropy --entropy-threshold 0.00002
-run_one drift1 --modes full --limit 40
-echo "$(date) ALL DONE"
+echo "$(date) PART A DONE"
 fi
