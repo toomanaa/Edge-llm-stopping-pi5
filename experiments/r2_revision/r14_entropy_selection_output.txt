@@ -1,0 +1,9 @@
+180 pool answers run, 180 correct at full length; 2430 sentence ends
+entropy threshold sweep on the pool (retention %, tokens %):
+  1e-05: 100.0/100.0  2e-05: 100.0/100.0  5e-05: 100.0/100.0  0.0001: 100.0/100.0  0.0002: 100.0/100.0  0.0005: 100.0/100.0  0.001: 100.0/99.7  0.002: 100.0/99.0  0.005: 100.0/98.0  0.01: 99.4/94.6  0.02: 98.3/91.1  0.05: 97.8/82.3  0.1: 93.9/73.0  0.2: 88.9/61.4  0.5: 76.7/40.5  1: 58.9/21.7  2.5: 47.8/14.7
+  98%: H < 0.02  (pool retention 98.3%, tokens 91.1%)
+  96%: H < 0.05  (pool retention 97.8%, tokens 82.3%)
+  94%: H < 0.05  (pool retention 97.8%, tokens 82.3%)
+  92%: H < 0.1  (pool retention 93.9%, tokens 73.0%)
+  extra, tokens about 56%: H < 0.2  (pool retention 88.9%, tokens 61.4%)
+  extra, tokens about 46%: H < 0.5  (pool retention 76.7%, tokens 40.5%)
