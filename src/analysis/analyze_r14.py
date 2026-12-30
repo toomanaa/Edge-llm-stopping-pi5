@@ -61,7 +61,7 @@ def boot_gap(ix_all, acc, E, pts):
         ix = ix_all[rng.integers(0, n, n)]; g = 100 * (curve_at(pts, ix, E[ix].mean()) - acc[ix].mean())
         if np.isfinite(g): gs.append(g)
     return g0, *np.percentile(gs, [2.5, 97.5])
-def summary(name, R, mode, has_ref_answers=True):
+def summary(name, R, mode, has_ref_answers=True, gaps=True):
     ids = [i for i in IDS if i in R[mode] and np.isfinite(R[mode][i]["E"])]
     ix = np.array([IDS.index(i) for i in ids]); ok = arr(R, mode, ids, "ok"); E = arr(R, mode, ids, "E")
     tok = arr(R, mode, ids, "tok"); st = arr(R, mode, ids, "stop")
@@ -80,17 +80,27 @@ def summary(name, R, mode, has_ref_answers=True):
         print(f"  retention (correct at full length and still correct): {ret:.1f}% of {int(use.sum())} answers"); d["retention"] = ret
     # equal-energy gaps need full-length arrays aligned to IDS
     okF = np.full(len(IDS), np.nan); EF = np.full(len(IDS), np.nan); okF[ix] = ok; EF[ix] = E
-    for lab, m in (("probe curve", probe_pts), ("single-limit curve", limit_pts)):
+    for lab, m in (((("probe curve", probe_pts), ("single-limit curve", limit_pts)) if gaps else ())):
         g, lo, hi = boot_gap(ix, okF, EF, m)
         msg = "outside the energy range of the curve" if not np.isfinite(g) else f"{g:+.2f} points (95% CI {lo:+.2f} to {hi:+.2f})"
         print(f"  {lab} minus this run at equal energy ({E.mean():.1f} J): {msg}"); d["gap_" + lab.split()[0]] = [g, lo, hi]
     out[name + "|" + mode] = d
+# ---- low-energy comparison runs (Amendment 3): extra points of the single-limit curve and of the learned stopper's curve ----
+def aligned(R, mode):
+    if not all(i in R[mode] and np.isfinite(R[mode][i]["E"]) for i in IDS): return None
+    return arr(R, mode, IDS, "ok"), arr(R, mode, IDS, "E")
+LO = (("lo_cap60", limit_pts), ("lo_cap100", limit_pts), ("lo_probe05", probe_pts))
+for name, pts in LO:
+    p_ = f"{a.dir}/{name}_runs.jsonl"
+    if os.path.exists(p_):
+        R_ = load(p_, f"{a.dir}/{name}_power.csv"); al = aligned(R_, next(iter(R_)))
+        if al is not None: pts.append(al)
 # ---- the new runs, in a fixed order ----
-order = ["conc1", "conc2", "ent0", "ent1", "ent2", "ent3", "ent4", "tcap98", "tcap96", "tcap94", "tcap92"]
+order = ["conc1", "conc2", "lo_cap60", "lo_cap100", "lo_probe05", "ent0", "ent1", "ent2", "ent3", "ent4", "tcap98", "tcap96", "tcap94", "tcap92"]
 for name in order:
     p = f"{a.dir}/{name}_runs.jsonl"
     if not os.path.exists(p): continue
-    R = load(p, f"{a.dir}/{name}_power.csv"); mode = next(iter(R)); summary(name, R, mode, has_ref_answers=not name.startswith("conc"))
+    R = load(p, f"{a.dir}/{name}_power.csv"); mode = next(iter(R)); summary(name, R, mode, has_ref_answers=not name.startswith("conc"), gaps=not name.startswith("lo_"))
 # ---- drift checks: first 40 questions, no stopping, against runs A and D ----
 for name in ("drift0", "drift1"):
     p = f"{a.dir}/{name}_runs.jsonl"
