@@ -1,0 +1,93 @@
+19c19
+< // All three conditions (no stopping, controller, token cap) run through the
+---
+> // All conditions (no stopping, controller, token cap) run through the
+20a21,27
+> //
+> // Added for the second review round (version r14; the stopping logic of modes full, controller and cap is unchanged):
+> //   * --system TEXT / --user-suffix TEXT   change the prompt (concise prompting).
+> //   * mode entropy (--entropy-threshold H) stop at a check when the entropy of the 5 most likely next tokens, at the token
+> //     that carries the sentence end, is below H. Checks happen at every n-th sentence end, as for the probe. No forward pass.
+> //   * mode cap_task (--cap-factual N --cap-explain M): the token limit depends on the question type field of the data file.
+> //   * --log-entropy: record that entropy at every sentence end (any mode).
+26a34
+> #include <cmath>
+38c46,47
+< static const char * SYSTEM = "You are a helpful assistant. Answer the user's question clearly and correctly.";
+---
+> static std::string SYSTEM = "You are a helpful assistant. Answer the user's question clearly and correctly.";
+> static std::string USER_SUFFIX = "";
+41c50
+<            "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n" + q +
+---
+>            "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n" + q + USER_SUFFIX +
+77a87,102
+> // Entropy (natural log) of the 5 most likely next tokens: probabilities come from the softmax over the whole vocabulary,
+> // the sum runs over the top 5 only, no renormalisation (the same definition as the stored 'entropy_topk' used for the replays).
+> static double entropy_top5(const float * lg, int n) {
+>     float mx = lg[0];
+>     for (int i = 1; i < n; ++i) if (lg[i] > mx) mx = lg[i];
+>     double Z = 0; float top[5] = {-1e30f, -1e30f, -1e30f, -1e30f, -1e30f};
+>     for (int i = 0; i < n; ++i) {
+>         Z += std::exp((double) (lg[i] - mx));
+>         float v = lg[i];
+>         if (v > top[4]) { int k = 4; while (k > 0 && v > top[k - 1]) { top[k] = top[k - 1]; --k; } top[k] = v; }
+>     }
+>     double H = 0;
+>     for (int k = 0; k < 5; ++k) { double p = std::exp((double) (top[k] - mx)) / Z; if (p > 0) H -= p * std::log(p); }
+>     return H;
+> }
+> 
+86a112,113
+>     double ent_thr = 0.0; // entropy mode: stop when the entropy at a check is below this
+>     bool log_ent = false; // record the entropy at every sentence end
+91a119
+>     std::vector<double> ent_all, ent_checks; double ent_s = 0;  // entropy at every sentence end, at the checks, time spent computing it
+117a146,151
+>         double ent_now = -1;   // entropy of the distribution that produced this token, only computed when it carries a sentence end
+>         if (c.mode == "entropy" || c.log_ent) {
+>             bool has_b = false;
+>             for (size_t j = scan; j < text.size(); ++j) if (is_boundary_at(text, j)) { has_b = true; break; }
+>             if (has_b) { const double e0 = now_s(); ent_now = entropy_top5(llama_get_logits_ith(ctx, -1), llama_vocab_n_tokens(vocab)); r.ent_s += now_s() - e0; }
+>         }
+125c159,167
+<             if (c.mode == "cap") {
+---
+>             if (ent_now >= 0 && (c.mode == "entropy" || c.log_ent)) r.ent_all.push_back(ent_now);
+>             if (c.mode == "entropy") {
+>                 if (++since_check < c.every_n) continue;
+>                 since_check = 0;
+>                 r.n_checks++; r.ent_checks.push_back(ent_now);
+>                 if (ent_now >= 0 && ent_now < c.ent_thr) { text.resize(j); r.stopped = true; r.end_reason = "entropy_stop"; stop = true; }
+>                 continue;
+>             }
+>             if (c.mode == "cap" || c.mode == "cap_task") {
+185c227
+<     Cfg c; int limit = 0, threads = 4, ctxn = 2048;
+---
+>     Cfg c; int limit = 0, threads = 4, ctxn = 2048, cap_factual = 0, cap_explain = 0;
+201a244,249
+>         else if (a == "--system") SYSTEM = nx();
+>         else if (a == "--user-suffix") USER_SUFFIX = nx();
+>         else if (a == "--entropy-threshold") c.ent_thr = atof(nx().c_str());
+>         else if (a == "--cap-factual") cap_factual = atoi(nx().c_str());
+>         else if (a == "--cap-explain") cap_explain = atoi(nx().c_str());
+>         else if (a == "--log-entropy") c.log_ent = true;
+207c255,257
+<                         "[--limit N] [--ids ids.txt] [--dump-hidden dump.jsonl]\n");
+---
+>                         "[--limit N] [--ids ids.txt] [--dump-hidden dump.jsonl] [--system TEXT] [--user-suffix TEXT] "
+>                         "[--entropy-threshold H] [--cap-factual N --cap-explain M] [--log-entropy]\n"
+>                         "modes: full, controller, cap, entropy, cap_task, check_single, check_reencode\n");
+247a298,302
+>             const std::string qtype = q.value("type", std::string());
+>             if (m == "cap_task") {
+>                 if (cap_factual <= 0 || cap_explain <= 0) { fprintf(stderr, "cap_task needs --cap-factual and --cap-explain\n"); return 2; }
+>                 cc.cap = (qtype == "explain") ? cap_explain : cap_factual;
+>             }
+256c311,313
+<                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok}};
+---
+>                       {"check_seconds", r.check_s}, {"check_tokens", r.check_tok},
+>                       {"type", qtype}, {"stopped", r.stopped}, {"cap_used", cc.cap},
+>                       {"ent_at_boundaries", r.ent_all}, {"ent_at_checks", r.ent_checks}, {"entropy_seconds", r.ent_s}};
